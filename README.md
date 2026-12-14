@@ -79,6 +79,41 @@ Open the Vite URL, usually:
 http://127.0.0.1:5173
 ```
 
+## Cloud deployment (Render + Vercel)
+
+Deploy the backend from the `backend` directory as a Python 3.12 web service:
+
+```text
+Build command: pip install -r requirements.txt
+Start command: uvicorn main:app --host 0.0.0.0 --port $PORT
+```
+
+Configure these backend environment variables in Render:
+
+```text
+DB_PROVIDER=mysql
+MYSQL_HOST=<database public host>
+MYSQL_PORT=<database public port>
+MYSQL_USER=<database user>
+MYSQL_PASSWORD=<database password>
+MYSQL_DATABASE=<database name>
+MYSQL_SSL=true
+AUTH_SECRET=<a long random secret>
+ENABLE_SEMANTIC=false
+ENABLE_SHAP=false
+FRONTEND_URL=<deployed Vercel URL>
+```
+
+Use your database provider's public connection values when the database is hosted
+outside Render. Add optional `GEMINI_API_KEY`, `GROQ_API_KEY`, and SMTP settings
+in the Render dashboard to enable their corresponding integrations; never commit
+these secrets.
+
+Deploy the frontend from the `frontend` directory as a Vite project on Vercel and
+set `VITE_API_URL` to the Render backend URL (without a trailing slash). The
+backend remains usable without the optional SHAP and sentence-transformer
+packages; deterministic symptom matching stays enabled.
+
 ## Nearby doctor / hospital search
 
 This project does **not** use a backend Hospital API, Foursquare, or Overpass.
